@@ -1,3 +1,22 @@
+# DocSorter — a personal document archive
+
+**English summary** · the detailed docs below are in Russian.
+
+Photograph a paper document with your phone and it files itself: category, title, date, amount, tags and links to related documents. Then search in plain words: "o2 bills from last year". Self-hosted, installs on the phone as a PWA, files are encrypted at rest.
+
+| Part | What | Why |
+|---|---|---|
+| App | React + Vite, PWA | installs on iPhone via Safari, no App Store |
+| Server | Node 22 + Fastify | one process serves API and frontend |
+| Database | PostgreSQL 16 + pgvector | full-text search in three languages in one database |
+| Files | encrypted blobs on disk | the key never sits next to the data |
+| Parsing | Claude Code CLI | subscription instead of per-call API billing |
+| Queue | a table in the same database | no Redis on a small server |
+
+Run: `cd app && cp .env.example .env && docker compose up -d --build`, then open `http://localhost:8433` (details below).
+
+---
+
 # DocSorter
 
 Личный архив документов: фотографируешь бумагу телефоном — она сама попадает в
